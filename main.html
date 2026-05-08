@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lhuise Valila | Portfolio</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body{
+      background-color: #0f172a;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      background-color: rgba(15,23,42,0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+    }
+
+    .navbar-brand{
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-link{
+      color: #cbd5e1 !important;
+      margin-left: 20px;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover{
+      color: #38bdf8 !important;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+      radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 30%),
+      linear-gradient(to right, #0f172a, #111827);
+    }
+
+    .hero h1{
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span{
+      color: #38bdf8;
+    }
+
+    .hero h3{
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .hero p{
+      color: #94a3b8;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      max-width: 600px;
+    }
+
+    .hero img{
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    /* BUTTON */
+
+    .btn-custom{
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      border: none;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .btn-custom:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      font-size: 2.7rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: -1px;
+    }
+
+    /* ABOUT */
+
+    .about-box{
+    background: linear-gradient(145deg, #1e293b, #172033);
+    padding: 60px;
+    border-radius: 24px;
+    width: 100%;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .about-box .lead{
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.9;
+    color: #f8fafc;
+    letter-spacing: 0.3px;
+    margin-bottom: 25px;
+    text-align: justify;
+    }
+
+    .about-box p{
+    font-size: 1.05rem;
+    line-height: 2;
+    color: #94a3b8;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-align: justify;
+    }
+
+    /* SKILLS */
+
+    .skill-card{
+      background: linear-gradient(145deg, #1e293b, #162032);
+      border-radius: 22px;
+      padding: 40px 30px;
+      height: 100%;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .skill-card:hover{
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .skill-card i{
+      font-size: 55px;
+      color: #38bdf8;
+      margin-bottom: 25px;
+    }
+
+    .skill-card h4{
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .skill-card p{
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+
+    /* GALLERY */
+
+    .gallery img{
+      width: 100%;
+      border-radius: 20px;
+      transition: 0.4s;
+      object-fit: cover;
+      height: 100%;
+    }
+
+    .gallery img:hover{
+      transform: scale(1.04);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    /* CONTACT */
+
+    .contact-text{
+      max-width: 700px;
+      margin: auto;
+      color: #94a3b8;
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .socials{
+      margin-top: 35px;
+    }
+
+    .socials a{
+      width: 60px;
+      height: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: #1e293b;
+      color: white;
+      font-size: 22px;
+      margin: 0 10px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .socials a:hover{
+      background-color: #38bdf8;
+      transform: translateY(-5px);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background-color: #020617;
+      padding: 35px 0;
+      margin-top: 80px;
+    }
+
+    footer p{
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 991px){
+
+      .hero{
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .hero h1{
+        font-size: 3rem;
+      }
+
+      .hero p{
+        margin: auto;
+      }
+
+      .about-box{
+        padding: 40px 30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+      <a class="navbar-brand fw-bold" href="#">
+        VALILA
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">Skills</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#works">Works</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-7">
+
+          <h1>
+            Hi, I'm <span>Lhuise Valila</span>
+          </h1>
+
+          <h3>
+            Graphic Designer • Web Developer • Programmer
+          </h3>
+
+          <p>
+            I create visually engaging designs, modern websites, and functional digital experiences that help brands, businesses, and clients stand out professionally.
+          </p>
+
+          <a href="#works" class="btn btn-custom">
+            View My Works
+          </a>
+
+        </div>
+
+        <div class="col-lg-5 text-center">
+
+          <img
+          src="images/hero.jpg"
+          class="img-fluid rounded-4 shadow-lg">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="py-5" id="about">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        About Me
+      </h2>
+
+      <div class="about-box">
+
+        <p class="lead">
+          I craft visually engaging designs and modern digital experiences that help brands, businesses, and clients stand out with confidence and professionalism.
+        </p>
+
+        <p>
+          Specializing in graphic design, web development, UI/UX, and programming, I combine creativity with technical expertise to create responsive websites, impactful branding, and functional systems designed to deliver real results.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="py-5" id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        My Skills
+      </h2>
+
+      <div class="row g-4">
+
+        <!-- CARD -->
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-palette"></i>
+
+            <h4>
+              Graphic Design
+            </h4>
+
+            <p>
+              Creating professional posters, branding, social media graphics, layouts, and visual content that attract audiences and elevate businesses.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-code"></i>
+
+            <h4>
+              Web Development
+            </h4>
+
+            <p>
+              Building responsive and modern websites using HTML, CSS, Bootstrap, PHP, and front-end technologies with strong UI/UX principles.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-laptop-code"></i>
+
+            <h4>
+              Programming
+            </h4>
+
+            <p>
+              Developing functional systems and applications using Java, C++, PHP, databases, and software development practices.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WORKS -->
+
+  <section class="py-5" id="works">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Graphic Design Works
+      </h2>
+
+      <div class="row g-4 gallery">
+
+        <div class="col-md-3 col-6">
+          <img src="images/3.png" class="img-fluid">
+        </div>
+
+        <div class="col-md-3 col-6">
+          <img src="images/4.png" class="img-fluid">
+        </div>
+
+        <div class="col-md-3 col-6">
+          <img src="images/5.png" class="img-fluid">
+        </div>
+
+        <div class="col-md-3 col-6">
+          <img src="images/6.png" class="img-fluid">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY CHOOSE ME -->
+
+  <section class="py-5">
+
+    <div class="container">
+
+      <h2 class="section-title">
+        Why Clients Choose Me
+      </h2>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h4>
+              Fast & Efficient
+            </h4>
+
+            <p>
+              Delivering high-quality outputs while maintaining professionalism, efficiency, and attention to detail.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h4>
+              Modern Designs
+            </h4>
+
+            <p>
+              Creating visually engaging and clean digital experiences aligned with modern design standards.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="skill-card text-center">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h4>
+              Client Focused
+            </h4>
+
+            <p>
+              Understanding client needs and transforming ideas into impactful and functional digital solutions.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="py-5" id="contact">
+
+    <div class="container text-center">
+
+      <h2 class="section-title">
+        Let's Work Together
+      </h2>
+
+      <p class="contact-text">
+        Looking for a designer or developer for your next project? Let's build something modern, impactful, and professionally crafted together.
+      </p>
+
+      <div class="socials">
+
+        <a href="https://www.facebook.com/gahbie.gg/" target="_blank">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="https://github.com/lhuise-dev" target="_blank">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/lhuise-gahbrielle-valila-3b6856290/" target="_blank">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container text-center">
+
+      <p>
+        © 2025 Lhuise Valila. All Rights Reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
